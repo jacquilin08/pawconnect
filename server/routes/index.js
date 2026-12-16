@@ -1,0 +1,31 @@
+'use strict';
+const express = require('express');
+const auth = require('../controllers/authController');
+const shelters = require('../controllers/shelterController');
+const staff = require('../controllers/staffController');
+const interests = require('../controllers/interestController');
+const { requireAuth, requireRole } = require('../middleware/auth');
+const { asyncHandler } = require('../utils/errors');
+
+module.exports = (limits) => {
+  const r = express.Router();
+  const h = asyncHandler;
+  r.get('/csrf-token', auth.csrfToken);
+  r.get('/auth/me', requireAuth, auth.me);
+  r.post('/auth/login', limits.login, h(auth.login));
+  r.post('/auth/logout', h(auth.logout));
+  r.post('/auth/forgot-password', limits.forgot, h(auth.forgotPassword));
+  r.post('/auth/reset-password', limits.reset, h(auth.resetPassword));
+  r.post('/auth/register-staff', limits.register, h(staff.registerStaff));
+  r.post('/shelters/register', limits.register, h(shelters.registerShelter));
+  r.post('/staff/invitations', requireAuth, requireRole('shelter_admin'), limits.invite, h(staff.createInvitation));
+  r.get('/staff', requireAuth, h(interests.staffList));
+  r.get('/interests/stats', requireAuth, h(interests.stats));
+  r.get('/interests', requireAuth, h(interests.list));
+  r.post('/interests', requireAuth, h(interests.create));
+  r.get('/interests/:id', requireAuth, h(interests.get));
+  r.patch('/interests/:id/status', requireAuth, h(interests.setStatus));
+  r.post('/interests/:id/notes', requireAuth, h(interests.addNote));
+  r.get('/activity', requireAuth, h(interests.activity));
+  return r;
+};

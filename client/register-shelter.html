@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>PawConnect | Register shelter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="auth-layout">
+<header class="auth-aside">
+<div class="brand"><img class="brand-icon" src="assets/pawconnect_logo.svg" alt="PawConnect paw logo"><div><p class="brand-name">PawConnect</p><p class="brand-sub">Shelter management</p></div></div>
+<div class="aside-copy"><p>One place for every adoption request.</p><p>Sign in with your shelter account to keep your team's work in one queue.</p></div>
+<p class="aside-foot">Secure staff access only</p>
+</header>
+<main class="auth-main" id="main">
+<div class="auth-card wide">
+<h1>Register your shelter</h1>
+<p class="intro">Create the shelter and its first administrator account.</p>
+<div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+<form id="form" novalidate>
+<fieldset><legend>Shelter details</legend><div class="field"><label for="shelterName">Shelter name <span class="req" aria-hidden="true">*</span></label>
+<input id="shelterName" name="shelterName" type="text" autocomplete="organization" maxlength="120" required aria-describedby="shelterName-error"><p class="field-error" id="shelterName-error"></p></div><div class="grid-2"><div class="field"><label for="shelterEmail">Shelter email <span class="req" aria-hidden="true">*</span></label>
+<input id="shelterEmail" name="shelterEmail" type="email" autocomplete="off" maxlength="254" required aria-describedby="shelterEmail-error"><p class="field-error" id="shelterEmail-error"></p></div><div class="field"><label for="shelterPhone">Shelter phone number <span class="req" aria-hidden="true">*</span></label>
+<input id="shelterPhone" name="shelterPhone" type="tel" autocomplete="off" maxlength="20" required aria-describedby="shelterPhone-error"><p class="field-error" id="shelterPhone-error"></p></div></div><div class="field"><label for="address">Address <span class="req" aria-hidden="true">*</span></label>
+<input id="address" name="address" type="text" autocomplete="street-address" maxlength="200" required aria-describedby="address-error"><p class="field-error" id="address-error"></p></div><div class="grid-3"><div class="field"><label for="city">City <span class="req" aria-hidden="true">*</span></label>
+<input id="city" name="city" type="text" autocomplete="address-level2" maxlength="80" required aria-describedby="city-error"><p class="field-error" id="city-error"></p></div><div class="field"><label for="state">State <span class="req" aria-hidden="true">*</span></label>
+<input id="state" name="state" type="text" autocomplete="address-level1" maxlength="80" required aria-describedby="state-error"><p class="field-error" id="state-error"></p></div><div class="field"><label for="postalCode">Postal code <span class="req" aria-hidden="true">*</span></label>
+<input id="postalCode" name="postalCode" type="text" autocomplete="postal-code" maxlength="10" required aria-describedby="postalCode-error"><p class="field-error" id="postalCode-error"></p></div></div></fieldset><fieldset><legend>Administrator account</legend><div class="field"><label for="adminName">Full name <span class="req" aria-hidden="true">*</span></label>
+<input id="adminName" name="adminName" type="text" autocomplete="name" maxlength="80" required aria-describedby="adminName-error"><p class="field-error" id="adminName-error"></p></div><div class="grid-2"><div class="field"><label for="adminEmail">Email address <span class="req" aria-hidden="true">*</span></label>
+<input id="adminEmail" name="adminEmail" type="email" autocomplete="email" maxlength="254" required aria-describedby="adminEmail-error"><p class="field-error" id="adminEmail-error"></p></div><div class="field"><label for="adminPhone">Phone number <span class="req" aria-hidden="true">*</span></label>
+<input id="adminPhone" name="adminPhone" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="adminPhone-error"><p class="field-error" id="adminPhone-error"></p></div></div><div class="grid-2"><div class="field"><label for="password">Password <span class="req" aria-hidden="true">*</span></label>
+<div class="password-wrap"><input id="password" name="password" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="password-hint password-error">
+<button type="button" class="toggle-pw" data-target="password" data-label="password" aria-pressed="false" aria-label="Show password">Show</button></div><p class="hint" id="password-hint">At least 10 characters with upper and lower case letters, a number and a symbol.</p><p class="field-error" id="password-error"></p></div><div class="field"><label for="confirmPassword">Confirm password <span class="req" aria-hidden="true">*</span></label>
+<div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="confirmPassword-error">
+<button type="button" class="toggle-pw" data-target="confirmPassword" data-label="confirm password" aria-pressed="false" aria-label="Show confirm password">Show</button></div><p class="field-error" id="confirmPassword-error"></p></div></div></fieldset>
+<button type="submit" class="btn">Register shelter</button>
+</form><nav class="auth-links" aria-label="Other options"><a href="login.html">Already registered? Sign in</a><a href="register-staff.html">Joining an existing shelter? Use your invitation</a></nav>
+</div>
+</main>
+</div>
+<noscript><p style="padding:16px;background:#fff;color:#7a1710">JavaScript is required to use this page.</p></noscript>
+<script type="module" src="js/pages/register-shelter.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PawConnect | Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="offline" id="offline" role="status" hidden>You are offline. Changes cannot be saved until you reconnect.</div>
+<div class="page-state" id="state" role="status">Checking your session…</div>
+<div class="visually-hidden" id="liveStatus" role="status" aria-live="polite"></div>
+<div class="app-layout" id="app" hidden>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><img class="brand-icon" src="assets/pawconnect_logo.svg" alt="PawConnect paw logo"><div><p class="brand-name">PawConnect</p><p class="brand-sub">Shelter management</p></div></div>
+<nav aria-label="Main navigation"><p class="nav-heading">WORKSPACE</p><a href="dashboard.html" class="nav-link" aria-current="page">Dashboard</a><a href="queue.html" class="nav-link">Adoption Queue</a><a href="staff.html" class="nav-link">Staff</a><a href="activity.html" class="nav-link">Activity</a></nav>
+<p class="sidebar-foot">STAFF ACCESS</p>
+</aside>
+<div class="main-content">
+<header class="topbar">
+<div class="topbar-left"><button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button><p class="app-title">PawConnect</p></div>
+<div class="topbar-right"><div class="profile"><strong id="profileName"></strong><span id="profileRole"></span></div><button type="button" class="btn secondary inline" id="logout">Log out</button></div>
+</header>
+<main class="content" id="main">
+<h1 id="pageTitle" tabindex="-1"><span id="welcome">Welcome</span></h1>
+<p class="muted">Here is where adoption requests stand today.</p>
+<section class="panel" aria-labelledby="sum-h"><h2 id="sum-h">Summary</h2><div id="stats" aria-live="polite"></div></section>
+<section class="panel" aria-labelledby="acct-h">
+<h2 id="acct-h">Your account</h2>
+<dl class="info-grid">
+<div class="info-item"><dt>Name</dt><dd id="userName"></dd></div>
+<div class="info-item"><dt>Shelter</dt><dd id="shelterName"></dd></div>
+<div class="info-item"><dt>Role</dt><dd id="userRole"></dd></div>
+<div class="info-item"><dt>Email</dt><dd id="userEmail"></dd></div>
+</dl>
+</section>
+<section class="panel" id="invitePanel" aria-labelledby="inv-h" hidden>
+<h2 id="inv-h">Invite staff</h2>
+<p class="muted">Send a one-time invitation link to a new team member. It expires in 7 days.</p>
+<div id="formMessage" class="form-message" role="status" aria-live="polite" style="margin-top:16px"></div>
+<form id="inviteForm" novalidate style="max-width:420px;margin-top:16px">
+<div class="field"><label for="email">Staff email address <span class="req" aria-hidden="true">*</span></label>
+<input id="email" name="email" type="email" autocomplete="off" maxlength="254" required aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
+<button type="submit" class="btn inline">Send invitation</button>
+</form>
+</section>
+</main>
+</div>
+</div>
+<script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>

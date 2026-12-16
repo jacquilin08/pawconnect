@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PawConnect | Adoption Queue</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="offline" id="offline" role="status" hidden>You are offline. Changes cannot be saved until you reconnect.</div>
+<div class="page-state" id="state" role="status">Checking your session…</div>
+<div class="visually-hidden" id="liveStatus" role="status" aria-live="polite"></div>
+<div class="app-layout" id="app" hidden>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><img class="brand-icon" src="assets/pawconnect_logo.svg" alt="PawConnect paw logo"><div><p class="brand-name">PawConnect</p><p class="brand-sub">Shelter management</p></div></div>
+<nav aria-label="Main navigation"><p class="nav-heading">WORKSPACE</p><a href="dashboard.html" class="nav-link">Dashboard</a><a href="queue.html" class="nav-link" aria-current="page">Adoption Queue</a><a href="staff.html" class="nav-link">Staff</a><a href="activity.html" class="nav-link">Activity</a></nav>
+<p class="sidebar-foot">STAFF ACCESS</p>
+</aside>
+<div class="main-content">
+<header class="topbar">
+<div class="topbar-left"><button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button><p class="app-title">PawConnect</p></div>
+<div class="topbar-right"><div class="profile"><strong id="profileName"></strong><span id="profileRole"></span></div><button type="button" class="btn secondary inline" id="logout">Log out</button></div>
+</header>
+<main class="content" id="main">
+<h1 id="pageTitle" tabindex="-1">Adoption queue</h1>
+<p class="muted">Everyone who has asked to adopt, in one place.</p>
+<section class="panel" aria-labelledby="q-h">
+<h2 id="q-h" class="visually-hidden">Search and filter requests</h2>
+<div class="toolbar" role="search">
+<div class="field"><label for="search">Search</label><input id="search" type="search" maxlength="80" placeholder="Adopter, email or animal" autocomplete="off"></div>
+<div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div>
+<div class="field"><label for="sort">Sort by date</label><select id="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></div>
+<div class="field"><button type="button" class="btn inline" id="addBtn">Add request</button></div>
+</div>
+<p class="muted" id="count" aria-live="polite"></p>
+<div id="results" aria-live="polite" aria-busy="true"></div>
+</section>
+</main>
+</div>
+</div>
+<dialog id="detail" aria-labelledby="detailTitle"><button type="button" class="close-btn btn secondary inline" data-close aria-label="Close details">Close</button><div id="detailNotice" class="form-message" role="status" aria-live="polite"></div><div id="detailBody"></div></dialog>
+<dialog id="addDialog" aria-labelledby="addTitle">
+<h2 id="addTitle">Add adoption request</h2>
+<div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+<form id="addForm" novalidate>
+<div class="grid-2"><div class="field "><label for="adopterName">Adopter's name <span class="req" aria-hidden="true">*</span></label><input id="adopterName" name="adopterName" type="text" maxlength="80" required autocomplete="off" aria-describedby="adopterName-error"><p class="field-error" id="adopterName-error"></p></div><div class="field "><label for="adopterEmail">Adopter's email <span class="req" aria-hidden="true">*</span></label><input id="adopterEmail" name="adopterEmail" type="email" maxlength="254" required autocomplete="off" aria-describedby="adopterEmail-error"><p class="field-error" id="adopterEmail-error"></p></div></div>
+<div class="grid-2"><div class="field "><label for="adopterPhone">Adopter's phone <span class="req" aria-hidden="true">*</span></label><input id="adopterPhone" name="adopterPhone" type="tel" maxlength="20" required autocomplete="off" aria-describedby="adopterPhone-error"><p class="field-error" id="adopterPhone-error"></p></div><div class="field "><label for="animalName">Animal's name <span class="req" aria-hidden="true">*</span></label><input id="animalName" name="animalName" type="text" maxlength="80" required autocomplete="off" aria-describedby="animalName-error"><p class="field-error" id="animalName-error"></p></div></div>
+<div class="field"><label for="animalType">Animal type <span class="req" aria-hidden="true">*</span></label><select id="animalType" name="animalType" required aria-describedby="animalType-error"><option value="">Select a type</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="rabbit">Rabbit</option><option value="bird">Bird</option><option value="other">Other</option></select><p class="field-error" id="animalType-error"></p></div>
+<div class="field "><label for="reason">Reason for adoption <span class="req" aria-hidden="true">*</span></label><textarea id="reason" name="reason" rows="4" maxlength="1000" required aria-describedby="reason-error"></textarea><p class="field-error" id="reason-error"></p></div>
+<div class="field"><label for="additionalNotes">Additional notes</label><textarea id="additionalNotes" name="additionalNotes" rows="3" maxlength="1000" aria-describedby="additionalNotes-error"></textarea><p class="field-error" id="additionalNotes-error"></p></div>
+<div class="btn-row"><button type="button" class="btn secondary inline" data-close>Cancel</button><button type="submit" class="btn inline">Add request</button></div>
+</form>
+</dialog>
+<script type="module" src="js/pages/queue.js"></script>
+</body>
+</html>
